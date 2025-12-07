@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Add this CSS inside <head> or in styles.css */
+    .delete-btn {
+      background-color: #e74c3c;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      margin-top: 5px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <img src="logo.png" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li id="loginLink"><a href="login.html">Login</a></li>
+      <li id="regLink"><a href="register.html">Register</a></li>
+      <li><a href="phone-directory.html">Phone Directory</a></li>
+      <li id="logoutLink" style="display:none"><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Dashboard</h2>
+    <p id="welcomeMsg"></p>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" style="display:none;">
+      <h3>Admin Panel</h3>
+      <a href="post.html">Post Item</a>
+      <h4>User Complaints</h4>
+      <div id="complaints"></div>
+    </div>
+
+    <!-- User Panel -->
+    <div id="userPanel" style="display:none;">
+      <button onclick="showComplaintForm()">Submit Complaint</button>
+      <div id="complaintForm" style="display:none; margin-top:10px;">
+        <textarea id="complaintText" rows="4" style="width:100%;" placeholder="Enter complaint..."></textarea>
+        <button onclick="submitComplaint()">Submit</button>
+      </div>
+    </div>
+
+    <!-- Public Posts Section -->
+    <h3>Public Posts</h3>
+    <div id="posts"></div>
+  </div>
+
+  <script>
+    const username = localStorage.getItem("username");
+    const role = localStorage.getItem("role");
+
+    if (username && role) {
+      document.getElementById("welcomeMsg").textContent = `Welcome, ${username} (${role})!`;
+      document.getElementById("loginLink").style.display = "none";
+      document.getElementById("regLink").style.display = "none";
+      document.getElementById("logoutLink").style.display = "inline";
+
+      if (role === "admin") {
+        document.getElementById("adminPanel").style.display = "block";
+        showComplaints();
+      } else {
+        document.getElementById("userPanel").style.display = "block";
+      }
+    } else {
+      window.location.href = "login.html";
+    }
+
+    function logout() {
+      localStorage.removeItem("username");
+      localStorage.removeItem("role");
+      window.location.href = "login.html";
+    }
+
+    // Show Public Posts
+    const posts = JSON.parse(localStorage.getItem("publicPosts") || "[]");
+    const postsDiv = document.getElementById("posts");
+
+    if (posts.length === 0) {
+      postsDiv.innerHTML = "<p>No public posts yet.</p>";
+    } else {
+      posts.forEach((post, index) => {
+        const div = document.createElement("div");
+        div.className = "card";
+        div.innerHTML = `<strong>${post.title}</strong><br>${post.description}<br><small>${post.date}</small><br><em>By ${post.postedBy}</em>`;
+        if (role === "admin") {
+          const delBtn = document.createElement("button");
+          delBtn.textContent = "Delete";
+          delBtn.className = "delete-btn";
+          delBtn.onclick = () => deletePost(index);
+          div.appendChild(delBtn);
+        }
+        postsDiv.appendChild(div);
+      });
+    }
+
+    function deletePost(index) {
+      if (!confirm("Delete this post?")) return;
+      posts.splice(index, 1);
+      localStorage.setItem("publicPosts", JSON.stringify(posts));
+      location.reload();
+    }
+
+    // Complaint submission (User only)
+    function showComplaintForm() {
+      document.getElementById("complaintForm").style.display = "block";
+    }
+
+    function submitComplaint() {
+      const text = document.getElementById("complaintText").value.trim();
+      if (!text) return alert("Please enter a complaint.");
+      let complaints = JSON.parse(localStorage.getItem("complaints") || "[]");
+      complaints.push({
+        text,
+        user: username,
+        date: new Date().toLocaleString()
+      });
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+      alert("Complaint submitted!");
+      document.getElementById("complaintText").value = "";
+      document.getElementById("complaintForm").style.display = "none";
+    }
+
+    // Admin sees all complaints
+    function showComplaints() {
+      const div = document.getElementById("complaints");
+      const complaints = JSON.parse(localStorage.getItem("complaints") || "[]");
+      div.innerHTML = ""; // Clear first
+      if (complaints.length === 0) {
+        div.innerHTML = "<p>No complaints yet.</p>";
+        return;
+      }
+      complaints.forEach((c, index) => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.innerHTML = `<strong>${c.user}</strong>: ${c.text}<br><small>${c.date}</small>`;
+        const delBtn = document.createElement("button");
+        delBtn.textContent = "Delete";
+        delBtn.className = "delete-btn";
+        delBtn.onclick = () => deleteComplaint(index);
+        el.appendChild(delBtn);
+        div.appendChild(el);
+      });
+    }
+
+    function deleteComplaint(index) {
+      if (!confirm("Delete this complaint?")) return;
+      let complaints = JSON.parse(localStorage.getItem("complaints") || "[]");
+      complaints.splice(index, 1);
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+      location.reload();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Register</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="phone-directory.html">Phone Directory</a></li>
+
+      <li><a href="login.html">Login</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Register</h2>
+    <form onsubmit="return registerUser(event)">
+      <label for="name">Full Name</label>
+      <input type="text" id="name" required />
+
+      <label for="email">Email</label>
+      <input type="email" id="email" required />
+
+      <label for="flat">Flat Number</label>
+      <input type="text" id="flat" required />
+
+      <label for="newUsername">Username</label>
+      <input type="text" id="newUsername" required />
+
+      <label for="newPassword">Password</label>
+      <input type="password" id="newPassword" required />
+
+      <button type="submit">Register</button>
+    </form>
+    <p style="color: green;">Note: This form is demo only and does not save users.</p>
+  </div>
+</body>
+</html>

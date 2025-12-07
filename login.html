@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li><a href="phone-directory.html">Phone Directory</a></li>
+
+      <li><a href="register.html">Register</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" required />
+
+      <button type="submit">Login</button>
+      <p id="loginError" class="error"></p>
+    </form>
+  </div>
+
+  <script src="users.js"></script>
+  <script>
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const uname = document.getElementById("username").value.trim();
+      const pwd = document.getElementById("password").value.trim();
+
+      const user = users.find(u => u.username === uname && u.password === pwd);
+
+      if(user){
+        localStorage.setItem("username", user.username);
+        localStorage.setItem("role", user.role);
+        window.location.href = "dashboard.html";
+      } else {
+        document.getElementById("loginError").textContent = "Invalid username or password.";
+      }
+    });
+  </script>
+</body>
+</html>

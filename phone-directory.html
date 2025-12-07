@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Phone Directory</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+    nav {
+      margin-bottom: 20px;
+      padding: 10px 0;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 15px;
+    }
+    nav ul li a {
+      display: inline-block;
+      padding: 8px 15px;
+      background-color: #3498db;
+      color: white;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: bold;
+      transition: background-color 0.3s ease;
+    }
+    nav ul li a:hover {
+      background-color: #2980b9;
+      text-decoration: none;
+    }
+    h2 {
+      text-align: center;
+    }
+    form {
+      margin-bottom: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    input[type="text"], input[type="tel"] {
+      flex: 1;
+      padding: 8px;
+      font-size: 1rem;
+    }
+    button {
+      padding: 8px 15px;
+      font-size: 1rem;
+      cursor: pointer;
+      background-color: #3498db;
+      border: none;
+      color: white;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #2980b9;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background-color: #f4f4f4;
+      margin-bottom: 8px;
+      padding: 10px;
+      border-radius: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .delete-btn {
+      background-color: #e74c3c;
+      border: none;
+      color: white;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: background-color 0.3s ease;
+    }
+    .delete-btn:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li id="loginLink"><a href="login.html">Login</a></li>
+      <li id="regLink"><a href="register.html">Register</a></li>
+      <li><a href="phone-directory.html">Phone Directory</a></li>
+      <li id="logoutLink" style="display:none"><a href="#" onclick="logout()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <h2>Phone Directory</h2>
+
+  <form id="contactForm">
+    <input type="text" id="name" placeholder="Name" required />
+    <input type="tel" id="phone" placeholder="Phone Number" required pattern="[0-9\s+-]{7,15}" />
+    <button type="submit">Add Contact</button>
+  </form>
+
+  <ul id="contactsList">
+    <!-- Contacts will be listed here -->
+  </ul>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const contactsList = document.getElementById('contactsList');
+
+    // Load contacts from localStorage or empty array
+    let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+
+    // Function to render contacts
+    function renderContacts() {
+      contactsList.innerHTML = '';
+      if (contacts.length === 0) {
+        contactsList.innerHTML = '<li>No contacts yet.</li>';
+        return;
+      }
+      contacts.forEach((contact, index) => {
+        const li = document.createElement('li');
+        li.textContent = `${contact.name} — ${contact.phone}`;
+        
+        const delBtn = document.createElement('button');
+        delBtn.textContent = 'Delete';
+        delBtn.className = 'delete-btn';
+        delBtn.onclick = () => {
+          if(confirm(`Delete contact: ${contact.name}?`)) {
+            contacts.splice(index, 1);
+            localStorage.setItem('contacts', JSON.stringify(contacts));
+            renderContacts();
+          }
+        };
+
+        li.appendChild(delBtn);
+        contactsList.appendChild(li);
+      });
+    }
+
+    // Initial render
+    renderContacts();
+
+    // Handle form submit
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = form.name.value.trim();
+      const phone = form.phone.value.trim();
+      if (!name || !phone) return alert('Please enter both name and phone.');
+
+      contacts.push({ name, phone });
+      localStorage.setItem('contacts', JSON.stringify(contacts));
+      form.reset();
+      renderContacts();
+    });
+  </script>
+
+</body>
+</html>

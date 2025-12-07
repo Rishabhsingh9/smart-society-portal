@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Post Item</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <img src="logo.png" class="logo" />
+    <ul>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="#" onclick="logoutUser()">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Create Public Post</h2>
+    <form id="postForm">
+      <label for="title">Title</label>
+      <input type="text" id="title" required />
+
+      <label for="description">Description</label>
+      <textarea id="description" rows="5" required></textarea>
+
+      <button type="submit">Post</button>
+    </form>
+  </div>
+
+  <script>
+    // Check if admin
+    const username = localStorage.getItem("username");
+    const role = localStorage.getItem("role");
+
+    if (!username || role !== "admin") {
+      alert("Only admin can post!");
+      window.location.href = "dashboard.html";
+    }
+
+    // Post form logic
+    document.getElementById("postForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const title = document.getElementById("title").value.trim();
+      const description = document.getElementById("description").value.trim();
+
+      let posts = JSON.parse(localStorage.getItem("publicPosts") || "[]");
+
+      posts.push({
+        title,
+        description,
+        date: new Date().toLocaleString(),
+        postedBy: username
+      });
+
+      localStorage.setItem("publicPosts", JSON.stringify(posts));
+
+      alert("Post added successfully!");
+      window.location.href = "dashboard.html";
+    });
+
+    // Logout function
+    function logoutUser() {
+      localStorage.removeItem("username");
+      localStorage.removeItem("role");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

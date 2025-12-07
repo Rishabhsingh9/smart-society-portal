@@ -1,0 +1,128 @@
+/* reset & base */
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background:#f0f2f5;
+  color:#333;
+  line-height:1.6;
+}
+.container {
+  width: 90%;
+  max-width:800px;
+  margin:40px auto;
+  background:#fff;
+  padding:30px;
+  border-radius:8px;
+  box-shadow:0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* nav */
+nav {
+  background:#004080;
+  display:flex;
+  justify-content: space-between;
+  align-items:center;
+  padding:10px 20px;
+}
+nav .logo {
+  height:30px;
+  width:auto;
+  display:inline-block;
+  vertical-align:middle;
+}
+nav ul {
+  list-style:none;
+  display:flex;
+  align-items:center;
+}
+nav ul li {
+  margin-left:15px;
+}
+nav ul li a {
+  color:#fff;
+  text-decoration:none;
+  padding:6px 12px;
+  border-radius:4px;
+  transition: background 0.2s ease;
+}
+nav ul li a:hover {
+  background:#003060;
+}
+nav ul a.active {
+  background: #0055aa;
+}
+
+/* cards */
+.card {
+  background:#e8f0fe;
+  border-left:4px solid #004080;
+  padding:20px;
+  margin-bottom:15px;
+  border-radius:4px;
+}
+
+/* forms */
+form label {
+  display:block;
+  margin:12px 0 5px;
+  font-weight:bold;
+}
+form input,
+form select,
+form textarea,
+form button {
+  width:100%;
+  padding:10px;
+  border:1px solid #ccc;
+  border-radius:4px;
+}
+form button {
+  background:#004080;
+  color:#fff;
+  font-size:1em;
+  cursor:pointer;
+  margin-top:15px;
+  transition: background 0.2s ease;
+}
+form button:hover {
+  background:#003060;
+}
+.error {
+  color:#b00020;
+  font-size:0.9em;
+  margin-top:5px;
+}
+
+/* dashboard sections */
+.dashboard-section {
+  margin-bottom:30px;
+}
+.dashboard-section h2 {
+  margin-bottom:10px;
+  font-size:1.2em;
+  color:#004080;
+  border-bottom:1px solid #ccc;
+  padding-bottom:4px;
+}
+
+/* footer */
+.footer {
+  text-align:center;
+  margin:40px 0 10px;
+  font-size:0.9em;
+  color:#666;
+}
+.delete-btn {
+  background: #b00020;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background 0.3s ease;
+}
+
+.delete-btn:hover {
+  background: #800018;
+}

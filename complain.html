@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Complaints</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <img src="logo.png" alt="Logo" class="logo" />
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="phone-directory.html">Phone Directory</a></li>
+
+      <li><a href="logout.html">Logout</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+    <h2>Submit a Complaint</h2>
+    <form onsubmit="return saveComplaint(event)">
+      <label for="complaint">Complaint</label>
+      <textarea id="complaint" rows="4" required></textarea>
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    function saveComplaint(e) {
+      e.preventDefault();
+      const complaint = document.getElementById("complaint").value;
+      const all = JSON.parse(localStorage.getItem("complaints") || "[]");
+      all.push(complaint);
+      localStorage.setItem("complaints", JSON.stringify(all));
+      alert("Complaint submitted!");
+      document.getElementById("complaint").value = "";
+    }
+  </script>
+</body>
+</html>
